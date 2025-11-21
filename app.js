@@ -1,66 +1,41 @@
-// Initialize i18next with translations
-i18next.init({
-    lng: 'en', // default language
-    debug: false,
-    resources: {
-        en: {
-            translation: {
-                greeting: 'Hello World!',
-                description: 'This is a simple internationalization example'
-            }
-        },
-        fr: {
-            translation: {
-                greeting: 'Bonjour le Monde!',
-                description: 'Ceci est un exemple simple d\'internationalisation'
-            }
-        }
-    }
-}, (err, t) => {
-    if (err) {
-        console.error('i18next initialization failed:', err);
-        return;
-    }
-    // Update page translations after initialization
-    updatePageTranslations();
-});
+// Hardcoded translations (default English)
+const translations = {
+    greeting: 'Hello World!',
+    description: 'This is a simple internationalization example'
+};
 
-// Function to update all elements with data-i18n attribute
-function updatePageTranslations() {
-    const elements = document.querySelectorAll('[data-i18n]');
-    elements.forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        element.textContent = i18next.t(key);
-    });
-}
-
-// Function to change language
-function changeLanguage(language) {
-    i18next.changeLanguage(language, (err, t) => {
-        if (err) {
-            console.error('Language change failed:', err);
-            return;
-        }
-        updatePageTranslations();
-    });
+// Function to update all elements with translation keys
+function updatePageContent() {
+    const greetingElement = document.getElementById('greeting');
+    const descriptionElement = document.getElementById('description');
+    
+    if (greetingElement) {
+        greetingElement.textContent = translations.greeting;
+    }
+    if (descriptionElement) {
+        descriptionElement.textContent = translations.description;
+    }
 }
 
 // Set up event listeners when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
+    // Initialize page content with default strings
+    updatePageContent();
+    
     // Get buttons
     const btnEn = document.getElementById('btn-en');
     const btnFr = document.getElementById('btn-fr');
 
-    // Add event listeners for language toggle
+    // Add event listeners for language toggle (now just visual feedback)
     btnEn.addEventListener('click', () => {
-        changeLanguage('en');
         btnEn.classList.add('active');
         btnFr.classList.remove('active');
+        // Language is now fixed to English
     });
 
     btnFr.addEventListener('click', () => {
-        changeLanguage('fr');
         btnFr.classList.add('active');
         btnEn.classList.remove('active');
+        // Language is now fixed to English
     });
 });
