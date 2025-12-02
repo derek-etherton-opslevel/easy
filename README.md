@@ -26,3 +26,5 @@ Simply open `index.html` in your web browser. No build process or server require
 
 The application displays a greeting message and description in English. The language toggle buttons provide visual feedback but the content is fixed to English.
 
+
+hello world
