@@ -2,6 +2,8 @@
 
 A simple "Hello World" application with a modern, responsive UI.
 
+> **Note:** this is definitely new
+
 ## Features
 
 - 🎨 Modern, responsive UI
